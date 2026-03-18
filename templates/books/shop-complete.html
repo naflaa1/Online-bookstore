@@ -1,0 +1,180 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Shop - Bookly{% endblock %}
+
+{% block content %}
+
+<!-- BREADCRUMB -->
+<nav class="bg-light py-3">
+    <div class="container">
+        <ol class="breadcrumb mb-0">
+            <li class="breadcrumb-item">
+                <a href="{% url 'books:home' %}">Home</a>
+            </li>
+            <li class="breadcrumb-item active">Shop</li>
+        </ol>
+    </div>
+</nav>
+
+<!-- RECENTLY ADDED BOOKS SECTION -->
+<section class="py-5 bg-light">
+    <div class="container">
+        <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+            <div>
+                <h2 class="h4 fw-bold">Recently Added</h2>
+                <p class="text-muted mb-0">New arrivals from our collection</p>
+            </div>
+            <a href="{% url 'books:shop' %}?sort=newest" class="btn btn-outline-primary">View All New</a>
+        </div>
+        <div class="row g-4">
+            {% for book in latest_books|slice:":8" %}
+            <div class="col-lg-3 col-md-4 col-sm-6">
+                {% include "books/partials/book_card.html" with book=book badge="New" %}
+            </div>
+            {% empty %}
+            <div class="col-12">
+                <div class="text-center py-5">
+                    <i class="bi bi-clock-history text-muted mb-3 fs-1"></i>
+                    <h4>No recent books</h4>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- SHOP MAIN SECTION -->
+<section class="shop-section py-5">
+    <div class="container">
+        <!-- Offcanvas Filters -->
+        <div class="offcanvas offcanvas-start lg-offcanvas-lg" tabindex="-1" id="filterOffcanvas" aria-labelledby="filterLabel">
+            <div class="offcanvas-header">
+                <h5 class="offcanvas-title fw-bold" id="filterLabel">Filters</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+            </div>
+            <div class="offcanvas-body">
+                <form method="GET" action="{% url 'books:shop' %}">
+                    <!-- Categories -->
+                    <h6 class="fw-bold mb-3 pb-2 border-bottom">Categories</h6>
+                    <div class="mb-4">
+                        <a href="{% url 'books:shop' %}" class="d-block p-2 rounded text-decoration-none mb-1 {% if not current_category %}active bg-primary text-white{% endif %}">
+                            All Books <span class="badge bg-light text-dark ms-1">{{ books.paginator.count }}</span>
+                        </a>
+                        {% for category in categories %}
+                        <a href="?category={{ category.slug }}" class="d-block p-2 rounded text-decoration-none mb-1 {% if current_category == category.slug %}active bg-primary text-white{% endif %}">
+                            {{ category.name }} <span class="badge bg-light text-dark ms-1">{{ category.book_count }}</span>
+                        </a>
+                        {% endfor %}
+                    </div>
+
+                    <!-- Language -->
+                    <h6 class="fw-bold mb-3 pb-2 border-bottom">Language</h6>
+                    <select name="language" class="form-select form-select-sm mb-4">
+                        <option value="">All Languages</option>
+                        {% for lang in languages %}
+                        <option value="{{ lang }}" {% if current_language == lang %}selected{% endif %}>{{ lang }}</option>
+                        {% endfor %}
+                    </select>
+
+                    <!-- Price Range -->
+                    <h6 class="fw-bold mb-3 pb-2 border-bottom">Price</h6>
+                    <div class="row g-2 mb-4">
+                        <div class="col-6">
+                            <input type="number" name="min_price" class="form-control form-control-sm" placeholder="Min" value="{{ min_price }}">
+                        </div>
+                        <div class="col-6">
+                            <input type="number" name="max_price" class="form-control form-control-sm" placeholder="Max" value="{{ max_price }}">
+                        </div>
+                    </div>
+
+                    <!-- Availability -->
+                    <h6 class="fw-bold mb-3 pb-2 border-bottom">Availability</h6>
+                    <div class="form-check mb-3">
+                        <input class="form-check-input" type="checkbox" name="in_stock" id="in_stock" value="1" {% if request.GET.in_stock %}checked{% endif %}>
+                        <label class="form-check-label" for="in_stock">
+                            In Stock Only
+                        </label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" name="on_sale" id="on_sale" value="1" {% if request.GET.on_sale %}checked{% endif %}>
+                        <label class="form-check-label" for="on_sale">
+                            On Sale
+                        </label>
+                    </div>
+
+                    <!-- Buttons -->
+                    <div class="mt-4 pt-3 border-top">
+                        <button type="submit" class="btn btn-primary w-100 mb-2">Apply Filters</button>
+                        <a href="{% url 'books:shop' %}" class="btn btn-outline-secondary w-100">Clear Filters</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Controls Button -->
+        <div class="row mb-4">
+            <div class="col-md-6">
+                <p class="text-muted mb-2 mb-md-0">Showing {{ books|length }} of {{ books.paginator.count }} books</p>
+            </div>
+            <div class="col-md-6 text-end">
+                <button class="btn btn-outline-primary btn-sm d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#filterOffcanvas">
+                    <i class="bi bi-sliders me-1"></i> Filters
+                </button>
+            </div>
+        </div>
+
+        <!-- Books Grid -->
+        <div class="row g-4">
+            {% for book in books %}
+            <div class="col-xl-2 col-lg-3 col-md-4 col-sm-6">
+                {% include "books/partials/book_card.html" with book=book %}
+            </div>
+            {% empty %}
+            <div class="col-12">
+                <div class="text-center py-5 my-5">
+                    <i class="bi bi-inbox display-1 text-muted mb-4"></i>
+                    <h3 class="fw-light mb-3">No books found</h3>
+                    <p class="text-muted mb-4">Try adjusting your search or filter settings</p>
+                    <div class="btn-group">
+                        <a href="{% url 'books:home' %}" class="btn btn-primary">Browse Home</a>
+                        <a href="{% url 'books:shop' %}" class="btn btn-outline-secondary">Clear All</a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+        <!-- Pagination -->
+        {% if books.has_other_pages %}
+        <nav class="mt-5">
+            <ul class="pagination justify-content-center">
+                {% if books.has_previous %}
+                    <li class="page-item">
+                        <a class="page-link" href="?page={{ books.previous_page_number }}{% if request.GET.q %}&q={{ request.GET.q }}{% endif %}{% if current_sort %}&sort={{ current_sort }}{% endif %}">Previous</a>
+                    </li>
+                {% endif %}
+
+                {% for num in books.paginator.page_range %}
+                    {% if books.number == num %}
+                        <li class="page-item active"><span class="page-link">{{ num }}</span></li>
+                    {% elif num > books.number|add:'-3' and num < books.number|add:'3' %}
+                        <li class="page-item">
+                            <a class="page-link" href="?page={{ num }}{% if request.GET.q %}&q={{ request.GET.q }}{% endif %}{% if current_sort %}&sort={{ current_sort }}{% endif %}">{{ num }}</a>
+                        </li>
+                    {% endif %}
+                {% endfor %}
+
+                {% if books.has_next %}
+                    <li class="page-item">
+                        <a class="page-link" href="?page={{ books.next_page_number }}{% if request.GET.q %}&q={{ request.GET.q }}{% endif %}{% if current_sort %}&sort={{ current_sort }}{% endif %}">Next</a>
+                    </li>
+                {% endif %}
+            </ul>
+        </nav>
+        {% endif %}
+    </div>
+</section>
+
+{% endblock %}
+

@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container mt-5">
+    <h2>Shop Debug</h2>
+    <pre>
+Books count: {{ books|length }}
+Paginator count: {{ books.paginator.count }}
+Active books query: {{ books }}
+Context keys: {{ context }}
+Current sort: {{ current_sort }}
+Filters: {{ request.GET }}
+    </pre>
+    {% if books %}
+    <div class="row">
+        {% for book in books %}
+        <div class="col-md-4">
+            <div class="card mb-3">
+                <div class="card-body">
+                    <h6>{{ book.title }}</h6>
+                    <p>ID: {{ book.id }} Active: {{ book.is_active }}</p>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <p>No books in context</p>
+    {% endif %}
+</div>
+{% endblock %}

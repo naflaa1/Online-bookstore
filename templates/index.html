@@ -1,0 +1,196 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Bookly - Your Online Bookstore{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section bg-primary text-white py-5">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6">
+                <h1 class="display-4 fw-bold mb-4">Discover Your Next Favorite Book</h1>
+                <p class="lead mb-4">Explore thousands of books from different categories. Best sellers, trending books and classics available here.</p>
+                <a href="{% url 'books:shop' %}" class="btn btn-light btn-lg me-3">Browse Books</a>
+                <form action="{% url 'books:search' %}" method="get" class="d-inline">
+                    <div class="input-group">
+                        <input type="text" name="q" class="form-control form-control-lg" placeholder="Search books, authors, categories..." style="min-width: 250px;">
+                        <button type="submit" class="btn btn-outline-light btn-lg">
+                            <i class="bi bi-search"></i> Search
+                        </button>
+                    </div>
+                </form>
+            </div>
+            <div class="col-lg-6">
+                <img src="{% static 'images/hero-books.png' %}" alt="Books" class="img-fluid" onerror="this.style.display='none'">
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Categories Section -->
+<section class="categories-section py-5 bg-light">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="fw-bold">Browse by Category <i class="bi bi-chevron-right"></i></h2>
+            <p class="text-muted">Explore our diverse collection of books</p>
+        </div>
+        
+        <div class="row g-4">
+            {% for category in categories %}
+            <div class="col-lg-3 col-md-4 col-6">
+                <a href="{% url 'books:shop' %}?category={{ category.slug }}" class="text-decoration-none">
+                    <div class="card h-100 border-0 shadow-sm text-center category-card">
+                        <div class="card-body p-4">
+                            {% if category.image %}
+                            <img src="{{ category.image.url }}" alt="{{ category.name }}" class="mb-3 rounded-circle" style="width: 80px; height: 80px; object-fit: cover;">
+                            {% else %}
+                            <div class="bg-primary bg-opacity-10 rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 80px; height: 80px;">
+                                <i class="bi bi-book text-primary fs-2"></i>
+                            </div>
+                            {% endif %}
+                            <h5 class="fw-bold text-dark">{{ category.name }}</h5>
+                            <p class="text-muted mb-0">{{ category.book_count }} Books</p>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Featured Books Section -->
+{% if featured_books %}
+<section class="featured-books py-5">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="fw-bold"><i class="bi bi-chevron-left"></i> Featured Books <i class="bi bi-chevron-right"></i></h2>
+            <p class="text-muted">Handpicked selections for you</p>
+        </div>
+        
+        <div class="row g-4">
+            {% for book in featured_books %}
+            <div class="col-lg-3 col-md-6">
+                {% include 'books/partials/book_card.html' with book=book %}
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<!-- Bestsellers Section -->
+{% if bestsellers %}
+<section class="bestsellers py-5 bg-light">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="fw-bold"><i class="bi bi-chevron-left"></i> Bestsellers <i class="bi bi-chevron-right"></i></h2>
+            <p class="text-muted">Most popular books this month</p>
+        </div>
+        
+        <div class="row g-4">
+            {% for book in bestsellers %}
+            <div class="col-lg-3 col-md-6">
+                {% include 'books/partials/book_card.html' with book=book %}
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<!-- Latest Books Section -->
+{% if latest_books %}
+<section class="latest-books py-5">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="fw-bold"><i class="bi bi-chevron-left"></i> Latest Arrivals <i class="bi bi-chevron-right"></i></h2>
+            <p class="text-muted">Fresh additions to our collection</p>
+        </div>
+        
+        <div class="row g-4">
+            {% for book in latest_books %}
+            <div class="col-lg-3 col-md-6">
+                {% include 'books/partials/book_card.html' with book=book %}
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<!-- On Sale Section -->
+{% if on_sale_books %}
+<section class="on-sale py-5 bg-light">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="fw-bold"><i class="bi bi-chevron-left"></i> On Sale <i class="bi bi-chevron-right"></i></h2>
+            <p class="text-muted">Great deals on selected books</p>
+        </div>
+        
+        <div class="row g-4">
+            {% for book in on_sale_books %}
+            <div class="col-lg-4 col-md-6">
+                {% include 'books/partials/book_card.html' with book=book %}
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<!-- Testimonials Section -->
+{% if testimonials %}
+<section class="testimonials py-5 bg-light">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="fw-bold">What Our Readers Say</h2>
+            <p class="text-muted">Testimonials from our satisfied customers</p>
+        </div>
+        
+        <div class="row g-4">
+            {% for testimonial in testimonials %}
+            <div class="col-lg-4">
+                <div class="card border-0 shadow-sm h-100">
+                    <div class="card-body p-4">
+                        <div class="mb-3">
+                            {% for i in "12345" %}
+                            <i class="bi bi-star-fill text-warning"></i>
+                            {% endfor %}
+                        </div>
+                        <p class="card-text mb-3">"{{ testimonial.content }}"</p>
+                        <div class="d-flex align-items-center">
+                            <div class="bg-primary bg-opacity-10 rounded-circle d-inline-flex align-items-center justify-content-center me-3" style="width: 40px; height: 40px;">
+                                <i class="bi bi-person text-primary"></i>
+                            </div>
+                            <div>
+                                <h6 class="mb-0">{{ testimonial.name }}</h6>
+                                <small class="text-muted">{{ testimonial.position }}</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<!-- Newsletter Section -->
+<section class="newsletter py-5 bg-primary text-white">
+    <div class="container text-center">
+        <h2 class="fw-bold mb-3"><i class="bi bi-chevron-left"></i> Stay Updated <i class="bi bi-chevron-right"></i></h2>
+        <p class="mb-4">Subscribe to our newsletter for the latest book releases and exclusive offers</p>
+        <form class="row g-3 justify-content-center">
+            <div class="col-md-6">
+                <input type="email" class="form-control" placeholder="Enter your email" required>
+            </div>
+            <div class="col-md-2">
+                <button type="submit" class="btn btn-light w-100">Subscribe</button>
+            </div>
+        </form>
+    </div>
+</section>
+{% endblock %}

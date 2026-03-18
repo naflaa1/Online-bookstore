@@ -1,0 +1,199 @@
+WARNING 2026-03-13 21:32:03,488 log 596 3112 Not Found: /favicon.ico
+WARNING 2026-03-13 21:32:03,489 log 596 3112 "GET /favicon.ico HTTP/1.1" 404 8432
+WARNING 2026-03-14 21:36:55,488 log 6296 5452 Not Found: /favicon.ico
+WARNING 2026-03-14 21:36:55,489 log 6296 5452 "GET /favicon.ico HTTP/1.1" 404 8432
+WARNING 2026-03-14 21:37:50,004 log 6296 12336 "GET /static/images/about-us.jpg HTTP/1.1" 404 1984
+WARNING 2026-03-15 20:29:13,688 log 11664 9444 Not Found: /favicon.ico
+WARNING 2026-03-15 20:29:13,689 log 11664 9444 "GET /favicon.ico HTTP/1.1" 404 8432
+ERROR 2026-03-15 20:37:19,562 log 11664 1640 Internal Server Error: /faq/
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\HP\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\django\core\handlers\base.py", line 198, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "D:\Bookly-1.0.0\bookstore\books\views.py", line 483, in faq_view
+    return render(request, 'books/faq.html')
+  File "C:\Users\HP\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\django\shortcuts.py", line 25, in render
+    content = loader.render_to_string(template_name, context, request, using=using)
+  File "C:\Users\HP\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\django\template\loader.py", line 61, in render_to_string
+    template = get_template(template_name, using=using)
+  File "C:\Users\HP\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\django\template\loader.py", line 19, in get_template
+    raise TemplateDoesNotExist(template_name, chain=chain)
+django.template.exceptions.TemplateDoesNotExist: books/faq.html
+ERROR 2026-03-15 20:37:19,565 log 11664 1640 "GET /faq/ HTTP/1.1" 500 85990
+WARNING 2026-03-15 21:28:07,127 log 5984 13228 Not Found: /admin/blog/blogcategory/
+WARNING 2026-03-15 21:28:07,127 log 5984 13228 "GET /admin/blog/blogcategory/ HTTP/1.1" 404 7255
+WARNING 2026-03-15 21:28:08,836 log 5984 13228 Not Found: /admin/blog/blogcategory/
+WARNING 2026-03-15 21:28:08,837 log 5984 13228 "GET /admin/blog/blogcategory/ HTTP/1.1" 404 7255
+WARNING 2026-03-15 21:28:09,306 log 5984 13228 Not Found: /admin/blog/blogcategory/
+WARNING 2026-03-15 21:28:09,306 log 5984 13228 "GET /admin/blog/blogcategory/ HTTP/1.1" 404 7255
+WARNING 2026-03-15 21:28:09,585 log 5984 13228 Not Found: /admin/blog/blogcategory/
+WARNING 2026-03-15 21:28:09,585 log 5984 13228 "GET /admin/blog/blogcategory/ HTTP/1.1" 404 7255
+WARNING 2026-03-15 21:28:10,146 log 5984 13228 Not Found: /admin/blog/blogcategory/
+WARNING 2026-03-15 21:28:10,147 log 5984 13228 "GET /admin/blog/blogcategory/ HTTP/1.1" 404 7255
+WARNING 2026-03-15 21:28:10,425 log 5984 13228 Not Found: /admin/blog/blogcategory/
+WARNING 2026-03-15 21:28:10,425 log 5984 13228 "GET /admin/blog/blogcategory/ HTTP/1.1" 404 7255
+ERROR 2026-03-15 21:53:53,583 log 13468 13104 Internal Server Error: /
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\django\db\backends\utils.py", line 105, in _execute
+    return self.cursor.execute(sql, params)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\django\db\backends\sqlite3\base.py", line 359, in execute
+    return super().execute(query, params)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+sqlite3.OperationalError: no such column: books_category.age_range
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\HP\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\django\core\handlers\base.py", line 198, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "D:\Bookly-1.0.0\bookstore\store\views.py", line 50, in home
+    return render(request, 'store/index.html', context)
+  File "C:\Users\HP\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\django\shortcuts.py", line 25, in render
+    content = loader.render_to_string(template_name, context, request, using=using)
+  File "C:\Users\HP\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\django\template\loader.py", line 62, in render_to_string
+    return template.render(context, request)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\django\template\backends\django.py", line 107, in render
+    return self.template.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\django\template\base.py", line 174, in render
+    return self._render(context)
+           ~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\django\template\base.py", line 166, in _render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\django\template\base.py", line 1091, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\django\template\base.py", line 1052, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\django\template\loader_tags.py", line 160, in render
+    return compiled_parent._render(context)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\django\template\base.py", line 166, in _render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\django\template\base.py", line 1091, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\django\template\base.py", line 1052, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\django\template\loader_tags.py", line 211, in render
+    return template.render(context)
+           ~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\django\template\base.py", line 176, in render
+    return self._render(context)
+           ~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\django\template\base.py", line 166, in _render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\django\template\base.py", line 1091, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\django\template\base.py", line 1052, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\django\template\defaulttags.py", line 202, in render
+    len_values = len(values)
+  File "C:\Users\HP\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\django\db\models\query.py", line 372, in __len__
+    self._fetch_all()
+    ~~~~~~~~~~~~~~~^^
+  File "C:\Users\HP\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\django\db\models\query.py", line 2000, in _fetch_all
+    self._result_cache = list(self._iterable_class(self))
+                         ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\django\db\models\query.py", line 95, in __iter__
+    results = compiler.execute_sql(
+        chunked_fetch=self.chunked_fetch, chunk_size=self.chunk_size
+    )
+  File "C:\Users\HP\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\django\db\models\sql\compiler.py", line 1624, in execute_sql
+    cursor.execute(sql, params)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\django\db\backends\utils.py", line 122, in execute
+    return super().execute(sql, params)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\django\db\backends\utils.py", line 79, in execute
+    return self._execute_with_wrappers(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        sql, params, many=False, executor=self._execute
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\HP\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\django\db\backends\utils.py", line 92, in _execute_with_wrappers
+    return executor(sql, params, many, context)
+  File "C:\Users\HP\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\django\db\backends\utils.py", line 100, in _execute
+    with self.db.wrap_database_errors:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\django\db\utils.py", line 94, in __exit__
+    raise dj_exc_value.with_traceback(traceback) from exc_value
+  File "C:\Users\HP\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\django\db\backends\utils.py", line 105, in _execute
+    return self.cursor.execute(sql, params)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\django\db\backends\sqlite3\base.py", line 359, in execute
+    return super().execute(query, params)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+django.db.utils.OperationalError: no such column: books_category.age_range
+ERROR 2026-03-15 21:53:53,595 log 13468 13104 "GET / HTTP/1.1" 500 217674
+WARNING 2026-03-16 09:40:28,116 log 2284 10140 Not Found: /favicon.ico
+WARNING 2026-03-16 09:40:28,116 log 2284 10140 "GET /favicon.ico HTTP/1.1" 404 8284
+WARNING 2026-03-16 10:57:33,284 log 4268 4776 Not Found: /author/junior-diamond-editorial-team/
+WARNING 2026-03-16 10:57:33,285 log 4268 4776 "GET /author/junior-diamond-editorial-team/ HTTP/1.1" 404 4828
+WARNING 2026-03-16 14:51:07,806 basehttp 5192 1048 "GET /static/images/about-us.jpg HTTP/1.1" 404 1984
+WARNING 2026-03-16 14:52:33,245 basehttp 10280 480 "GET /static/images/%20images.png HTTP/1.1" 404 1983
+WARNING 2026-03-16 14:53:14,022 basehttp 10664 5004 "GET /static/images/%20images.png%20 HTTP/1.1" 404 1988
+WARNING 2026-03-16 14:55:06,908 basehttp 4736 14100 "GET /static/images.png%20 HTTP/1.1" 404 1962
+WARNING 2026-03-16 14:55:42,381 basehttp 3388 16104 "GET /static/images/about-us.images.png HTTP/1.1" 404 2005
+WARNING 2026-03-16 14:56:13,254 basehttp 11712 6452 "GET /static/images/about-us.images.png HTTP/1.1" 404 2005
+WARNING 2026-03-16 14:57:15,627 basehttp 2172 9660 "GET /static/images/about-us.image.jpg HTTP/1.1" 404 2002
+WARNING 2026-03-16 14:59:27,127 log 2172 13512 Not Found: /favicon.ico
+WARNING 2026-03-16 14:59:27,128 basehttp 2172 13512 "GET /favicon.ico HTTP/1.1" 404 8284
+WARNING 2026-03-16 15:01:59,783 basehttp 1420 10444 "GET /static/images/about-us.image.jpg HTTP/1.1" 404 2002
+WARNING 2026-03-16 15:02:01,148 basehttp 1420 15020 "GET /static/images/about-us.image.jpg HTTP/1.1" 404 2002
+WARNING 2026-03-16 15:02:14,508 basehttp 1420 9160 "GET /static/images/about-us.image.jpg HTTP/1.1" 404 2002
+WARNING 2026-03-16 15:03:03,726 basehttp 9976 16000 "GET /static/images/about-us.images.jpg HTTP/1.1" 404 2005
+WARNING 2026-03-16 15:03:05,032 basehttp 9976 16128 "GET /static/images/about-us.images.jpg HTTP/1.1" 404 2005
+WARNING 2026-03-16 15:03:32,521 basehttp 3508 12444 "GET /static/images/about-us.images.png HTTP/1.1" 404 2005
+WARNING 2026-03-18 06:56:31,413 log 1672 16348 Not Found: /favicon.ico
+WARNING 2026-03-18 06:56:31,414 log 1672 16348 "GET /favicon.ico HTTP/1.1" 404 8535
+WARNING 2026-03-18 11:50:25,941 log 1876 13676 Not Found: /favicon.ico
+WARNING 2026-03-18 11:50:25,942 log 1876 13676 "GET /favicon.ico HTTP/1.1" 404 8535
+WARNING 2026-03-18 15:06:03,573 log 13948 12280 Not Found: /administration
+WARNING 2026-03-18 15:06:03,574 basehttp 13948 12280 "GET /administration HTTP/1.1" 404 8544
+WARNING 2026-03-18 15:06:03,618 log 13948 12280 Not Found: /favicon.ico
+WARNING 2026-03-18 15:06:03,619 basehttp 13948 12280 "GET /favicon.ico HTTP/1.1" 404 8535
+WARNING 2026-03-18 15:11:26,358 basehttp 13948 17984 "GET /static/admin/img/icon-yes-dark.svg HTTP/1.1" 404 2008
+WARNING 2026-03-18 15:12:38,893 basehttp 13948 872 "GET /static/admin/img/icon-yes-dark.svg HTTP/1.1" 404 2008
+WARNING 2026-03-18 15:14:15,304 basehttp 13948 11760 "GET /static/admin/img/icon-yes-dark.svg HTTP/1.1" 404 2008
+WARNING 2026-03-18 15:15:35,135 basehttp 13948 18776 "GET /static/admin/img/icon-yes-dark.svg HTTP/1.1" 404 2008
+WARNING 2026-03-18 15:16:53,914 basehttp 13948 18812 "GET /static/admin/img/icon-yes-dark.svg HTTP/1.1" 404 2008
+WARNING 2026-03-18 15:18:48,851 basehttp 13948 6052 "GET /static/admin/img/icon-yes-dark.svg HTTP/1.1" 404 2008
+WARNING 2026-03-18 15:23:31,893 basehttp 13948 16636 "GET /static/admin/img/icon-yes-dark.svg HTTP/1.1" 404 2008
+WARNING 2026-03-18 15:25:13,196 basehttp 13948 18136 "GET /static/admin/img/icon-yes-dark.svg HTTP/1.1" 404 2008
+WARNING 2026-03-18 15:26:29,111 basehttp 13948 17448 "GET /static/admin/img/icon-yes-dark.svg HTTP/1.1" 404 2008
+WARNING 2026-03-18 15:28:30,752 basehttp 13948 16380 "GET /static/admin/img/icon-yes-dark.svg HTTP/1.1" 404 2008
+WARNING 2026-03-18 15:29:43,386 basehttp 13948 18656 "GET /static/admin/img/icon-yes-dark.svg HTTP/1.1" 404 2008
+WARNING 2026-03-18 15:30:20,808 basehttp 13948 18536 "GET /static/admin/img/icon-yes-dark.svg HTTP/1.1" 404 2008
+WARNING 2026-03-18 15:30:57,760 basehttp 13948 15700 "GET /static/admin/img/icon-yes-dark.svg HTTP/1.1" 404 2008
+WARNING 2026-03-18 15:31:12,664 basehttp 13948 19080 "GET /static/admin/img/icon-yes-dark.svg HTTP/1.1" 404 2008
+WARNING 2026-03-18 15:39:24,304 basehttp 13948 2900 "GET /static/admin/img/icon-yes-dark.svg HTTP/1.1" 404 2008
+WARNING 2026-03-18 15:55:33,190 log 13948 19736 Not Found: /books/shop-debug.html
+WARNING 2026-03-18 15:55:33,191 basehttp 13948 19736 "GET /books/shop-debug.html HTTP/1.1" 404 8565
+WARNING 2026-03-18 16:03:25,504 log 13948 19736 Not Found: /books/shop/
+WARNING 2026-03-18 16:03:25,505 basehttp 13948 19736 "GET /books/shop/ HTTP/1.1" 404 8535
+WARNING 2026-03-18 16:12:06,968 basehttp 19836 7148 "GET /static/admin/img/icon-yes-dark.svg HTTP/1.1" 404 2008
+WARNING 2026-03-18 16:12:42,601 basehttp 19836 19868 "GET /static/admin/img/icon-yes-dark.svg HTTP/1.1" 404 2008
+WARNING 2026-03-18 16:12:47,250 basehttp 19836 17852 "GET /static/admin/img/icon-yes-dark.svg HTTP/1.1" 404 2008
+WARNING 2026-03-18 16:12:53,585 basehttp 19836 20608 "GET /static/admin/img/icon-yes-dark.svg HTTP/1.1" 404 2008
+WARNING 2026-03-18 16:12:57,781 basehttp 19836 20684 "GET /static/admin/img/icon-yes-dark.svg HTTP/1.1" 404 2008
+WARNING 2026-03-18 16:13:02,181 basehttp 19836 20752 "GET /static/admin/img/icon-yes-dark.svg HTTP/1.1" 404 2008
+WARNING 2026-03-18 16:13:06,402 basehttp 19836 20776 "GET /static/admin/img/icon-yes-dark.svg HTTP/1.1" 404 2008
+WARNING 2026-03-18 16:13:10,540 basehttp 19836 20792 "GET /static/admin/img/icon-yes-dark.svg HTTP/1.1" 404 2008
+WARNING 2026-03-18 16:13:14,185 basehttp 19836 20812 "GET /static/admin/img/icon-yes-dark.svg HTTP/1.1" 404 2008
+WARNING 2026-03-18 16:13:18,566 basehttp 19836 20824 "GET /static/admin/img/icon-yes-dark.svg HTTP/1.1" 404 2008
+WARNING 2026-03-18 16:13:22,557 basehttp 19836 20844 "GET /static/admin/img/icon-yes-dark.svg HTTP/1.1" 404 2008
+WARNING 2026-03-18 16:13:26,401 basehttp 19836 20868 "GET /static/admin/img/icon-yes-dark.svg HTTP/1.1" 404 2008

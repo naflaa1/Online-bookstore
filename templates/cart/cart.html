@@ -1,0 +1,176 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Shopping Cart - Bookly{% endblock %}
+
+{% block content %}
+<!-- Breadcrumb -->
+<nav class="bg-light py-3">
+    <div class="container">
+        <ol class="breadcrumb mb-0">
+            <li class="breadcrumb-item"><a href="{% url 'books:home' %}">Home</a></li>
+            <li class="breadcrumb-item active">Shopping Cart</li>
+        </ol>
+    </div>
+</nav>
+
+<section class="cart-section py-5">
+    <div class="container">
+        <h1 class="fw-bold mb-4">Shopping Cart</h1>
+        
+        {% if cart and cart.items.exists %}
+        <div class="row">
+            <!-- Cart Items -->
+            <div class="col-lg-8 mb-4">
+                <div class="card border-0 shadow-sm">
+                    <div class="card-body p-0">
+                        <div class="table-responsive">
+                            <table class="table table-hover mb-0">
+                                <thead class="bg-light">
+                                    <tr>
+                                        <th scope="col" style="width: 50%;">Product</th>
+                                        <th scope="col" class="text-center">Price</th>
+                                        <th scope="col" class="text-center">Quantity</th>
+                                        <th scope="col" class="text-center">Total</th>
+                                        <th scope="col" class="text-center">Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for item in cart.items.all %}
+                                    <tr>
+                                        <td>
+                                            <div class="d-flex align-items-center">
+                                                {% if item.book.image %}
+                                                <img src="{{ item.book.image.url }}" alt="{{ item.book.title }}" class="rounded" style="width: 80px; height: 100px; object-fit: cover;">
+                                                {% endif %}
+                                                <div class="ms-3">
+                                                    <h6 class="mb-1">
+                                                        <a href="{% url 'books:book_detail' item.book.slug %}" class="text-decoration-none text-dark">{{ item.book.title }}</a>
+                                                    </h6>
+                                                    <small class="text-muted">by {{ item.book.author.name }}</small>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td class="text-center align-middle">
+                                            {% if item.book.discount_price %}
+                                            <span class="fw-bold">₹{{ item.book.discount_price }}</span>
+                                            <br><small class="text-muted text-decoration-line-through">₹{{ item.book.price }}</small>
+                                            {% else %}
+                                            <span class="fw-bold">₹{{ item.book.price }}</span>
+                                            {% endif %}
+                                        </td>
+                                        <td class="text-center align-middle">
+                                            <form action="{% url 'cart:update' item.id %}" method="POST" class="d-inline-flex">
+                                                {% csrf_token %}
+                                                <div class="input-group" style="width: 120px;">
+                                                    <button type="button" class="btn btn-outline-secondary btn-sm quantity-minus">-</button>
+                                                    <input type="number" class="form-control form-control-sm text-center quantity-input" name="quantity" value="{{ item.quantity }}" min="1">
+                                                    <button type="button" class="btn btn-outline-secondary btn-sm quantity-plus">+</button>
+                                                </div>
+                                                <button type="submit" class="btn btn-sm btn-primary ms-2">
+                                                    <i class="bi bi-check"></i>
+                                                </button>
+                                            </form>
+                                        </td>
+                                        <td class="text-center align-middle">
+                                            <span class="fw-bold text-primary">₹{{ item.total_price }}</span>
+                                        </td>
+                                        <td class="text-center align-middle">
+                                            <a href="{% url 'cart:remove' item.id %}" class="btn btn-sm btn-outline-danger">
+                                                <i class="bi bi-trash"></i>
+                                            </a>
+                                        </td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Cart Actions -->
+                <div class="d-flex justify-content-between mt-3">
+                    <a href="{% url 'books:shop' %}" class="btn btn-outline-primary">
+                        <i class="bi bi-arrow-left me-2"></i>Continue Shopping
+                    </a>
+                    <a href="{% url 'cart:clear' %}" class="btn btn-outline-danger">
+                        <i class="bi bi-trash me-2"></i>Clear Cart
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Cart Summary -->
+            <div class="col-lg-4">
+                <div class="card border-0 shadow-sm">
+                    <div class="card-body">
+                        <h5 class="fw-bold mb-4">Order Summary</h5>
+                        <div class="d-flex justify-content-between mb-2">
+                            <span>Subtotal ({{ cart.total_items }} items)</span>
+                            <span class="fw-bold">₹{{ cart.total_price }}</span>
+                        </div>
+                        <div class="d-flex justify-content-between mb-2">
+                            <span>Shipping</span>
+                            <span class="text-success">Free</span>
+                        </div>
+                        <hr>
+                        <div class="d-flex justify-content-between mb-4">
+                            <span class="fw-bold">Total</span>
+                            <span class="fw-bold text-primary fs-4">₹{{ cart.total_price }}</span>
+                        </div>
+                        
+                        {% if user.is_authenticated %}
+                        <a href="{% url 'orders:checkout' %}" class="btn btn-primary w-100 btn-lg">
+                            <i class="bi bi-credit-card me-2"></i>Proceed to Checkout
+                        </a>
+                        {% else %}
+                        <a href="{% url 'accounts:login' %}?next={% url 'orders:checkout' %}" class="btn btn-primary w-100 btn-lg">
+                            <i class="bi bi-box-arrow-in-right me-2"></i>Login to Checkout
+                        </a>
+                        {% endif %}
+                        
+                        <div class="mt-4">
+                            <h6 class="mb-3">We Accept</h6>
+                            <div class="d-flex gap-2">
+                                <i class="bi bi-credit-card fs-4 text-muted"></i>
+                                <i class="bi bi-paypal fs-4 text-muted"></i>
+                                <i class="bi bi-wallet2 fs-4 text-muted"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% else %}
+        <!-- Empty Cart -->
+        <div class="text-center py-5">
+            <i class="bi bi-cart-x text-muted mb-3" style="font-size: 5rem;"></i>
+            <h3 class="fw-bold">Your cart is empty</h3>
+            <p class="text-muted mb-4">Looks like you haven't added any books to your cart yet.</p>
+            <a href="{% url 'books:shop' %}" class="btn btn-primary btn-lg">
+                <i class="bi bi-bag me-2"></i>Start Shopping
+            </a>
+        </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.querySelectorAll('.quantity-minus').forEach(btn => {
+    btn.addEventListener('click', function() {
+        const input = this.parentNode.querySelector('.quantity-input');
+        if (parseInt(input.value) > 1) {
+            input.value = parseInt(input.value) - 1;
+        }
+    });
+});
+
+document.querySelectorAll('.quantity-plus').forEach(btn => {
+    btn.addEventListener('click', function() {
+        const input = this.parentNode.querySelector('.quantity-input');
+        input.value = parseInt(input.value) + 1;
+    });
+});
+</script>
+{% endblock %}

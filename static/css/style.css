@@ -1,0 +1,209 @@
+/* General Styles */
+:root {
+    --primary-color: #8263f1;
+    --secondary-color: #5028bd;
+    --dark-color: #1e293b;
+    --light-color: #f8fafc;
+}
+
+body {
+    font-family: 'Nunito', sans-serif;
+    color: #333;
+}
+
+/* Preloader */
+.preloader {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    transition: opacity 0.3s;
+}
+
+.preloader.loaded {
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* Header */
+.header .navbar-brand img {
+    transition: transform 0.3s;
+}
+.header .navbar-brand:hover img {
+    transform: scale(1.05);
+}
+.header .nav-link {
+    color: var(--dark-color);
+    font-weight: 600;
+    padding: 0.75rem 1rem !important;
+    border-radius: 8px;
+    transition: all 0.3s;
+}
+.header .nav-link:hover {
+    color: var(--primary-color) !important;
+    background-color: var(--light-color);
+    transform: translateY(-1px);
+}
+.header .dropdown-menu {
+    border: none;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    border-radius: 12px;
+    padding: 0.5rem 0;
+}
+.header .dropdown-item {
+    padding: 0.75rem 1.5rem;
+}
+.header .input-group .form-control {
+    border-radius: 25px 0 0 25px;
+}
+.header .input-group .btn {
+    border-radius: 0 25px 25px 0;
+}
+
+/* Cards */
+.card {
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+/* Book Card */
+.book-card .book-actions {
+    background: rgba(255, 255, 255, 0.95);
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.book-card:hover .book-actions {
+    opacity: 1;
+}
+
+/* Category Card */
+.category-card:hover {
+    border-color: var(--primary-color) !important;
+}
+
+/* Author Card */
+.author-card:hover {
+    background-color: var(--light-color);
+}
+
+/* Rating Input */
+.rating-input {
+    display: flex;
+    flex-direction: row-reverse;
+    justify-content: flex-end;
+}
+
+.rating-input input {
+    display: none;
+}
+
+.rating-input label {
+    cursor: pointer;
+    color: #ddd;
+    font-size: 1.5rem;
+    padding: 0 2px;
+}
+
+.rating-input label:hover,
+.rating-input label:hover ~ label,
+.rating-input input:checked ~ label {
+    color: #ffc107;
+}
+
+/* Back to Top */
+.back-to-top {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 50px;
+    height: 50px;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 999;
+}
+
+.back-to-top.show {
+    display: flex;
+}
+
+/* Footer */
+.footer a:hover {
+    color: var(--primary-color) !important;
+}
+
+/* Pagination */
+.pagination .page-link {
+    color: var(--dark-color);
+    border: none;
+    margin: 0 2px;
+    border-radius: 5px;
+}
+
+.pagination .page-item.active .page-link {
+    background-color: var(--primary-color);
+    color: #fff;
+}
+
+/* Shop Dashboard Styles */
+.offcanvas-body form {
+    max-height: 80vh;
+    overflow-y: auto;
+}
+.sticky-top form {
+    padding-right: 1rem;
+}
+.list-group-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.badge {
+    font-size: 0.75em;
+}
+.shop-section .card {
+    border-radius: 12px;
+}
+.pagination .page-link {
+    padding: 0.5rem 0.75rem;
+}
+
+/* Book Card Enhancements */
+.book-card {
+    transition: all 0.3s ease;
+}
+.book-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 32px rgba(0,0,0,0.15) !important;
+}
+.book-actions {
+    backdrop-filter: blur(10px);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .hero-section h1 {
+        font-size: 2rem;
+    }
+    .offcanvas {
+        width: 85vw !important;
+    }
+}
+@media (max-width: 576px) {
+    .row.g-3 > div {
+        margin-bottom: 1rem;
+    }
+    .input-group-text {
+        width: 45px;
+    }
+}

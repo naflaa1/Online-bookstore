@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ category.name }} - Bookly{% endblock %}
+
+{% block content %}
+<!-- Breadcrumb -->
+<nav class="bg-light py-3">
+    <div class="container">
+        <ol class="breadcrumb mb-0">
+            <li class="breadcrumb-item"><a href="{% url 'books:home' %}">Home</a></li>
+            <li class="breadcrumb-item"><a href="{% url 'books:categories_list' %}">Categories</a></li>
+            <li class="breadcrumb-item active">{{ category.name }}</li>
+        </ol>
+    </div>
+</nav>
+
+<section class="category-section py-5">
+    <div class="container">
+        <!-- Category Header -->
+        <div class="text-center mb-5">
+            <h1 class="fw-bold">{{ category.name }}</h1>
+            {% if category.description %}
+            <p class="text-muted">{{ category.description }}</p>
+            {% endif %}
+            <p class="text-muted">{{ books.paginator.count }} books found</p>
+        </div>
+        
+        <!-- Sort Bar -->
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <p class="mb-0 text-muted">Showing {{ books.start_index }}-{{ books.end_index }} of {{ books.paginator.count }} books</p>
+            <select class="form-select form-select-sm" style="width: auto;" onchange="window.location.href=this.value">
+                <option value="{% url 'books:category_detail' category.slug %}?sort=newest" {% if current_sort == 'newest' %}selected{% endif %}>Newest First</option>
+                <option value="{% url 'books:category_detail' category.slug %}?sort=price_low" {% if current_sort == 'price_low' %}selected{% endif %}>Price: Low to High</option>
+                <option value="{% url 'books:category_detail' category.slug %}?sort=price_high" {% if current_sort == 'price_high' %}selected{% endif %}>Price: High to Low</option>
+                <option value="{% url 'books:category_detail' category.slug %}?sort=name_asc" {% if current_sort == 'name_asc' %}selected{% endif %}>Name: A to Z</option>
+            </select>
+        </div>
+        
+        <!-- Books Grid -->
+        <div class="row g-4">
+            {% for book in books %}
+            <div class="col-lg-3 col-md-4 col-6">
+                {% include 'books/partials/book_card.html' with book=book %}
+            </div>
+            {% empty %}
+            <div class="col-12 text-center py-5">
+                <i class="bi bi-book fs-1 text-muted mb-3"></i>
+                <h4>No books in this category</h4>
+                <p class="text-muted">Check back later for new additions</p>
+                <a href="{% url 'books:shop' %}" class="btn btn-primary">Browse All Books</a>
+            </div>
+            {% endfor %}
+        </div>
+        
+        <!-- Pagination -->
+        {% if books.has_other_pages %}
+        {% include 'includes/pagination.html' with page_obj=books %}
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

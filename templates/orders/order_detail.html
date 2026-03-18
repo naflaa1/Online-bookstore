@@ -1,0 +1,120 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Order {{ order.order_number }} - Bookly{% endblock %}
+
+{% block content %}
+<section class="order-detail-section py-5">
+    <div class="container">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h1 class="fw-bold">Order #{{ order.order_number }}</h1>
+            <div class="d-flex gap-2">
+                <a href="{% url 'orders:order_history' %}" class="btn btn-outline-primary">
+                    <i class="bi bi-arrow-left me-2"></i>Back to Orders
+                </a>
+                {% if order.status == 'pending' %}
+                <form method="post" action="{% url 'orders:cancel_order' order.order_number %}" class="m-0">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-outline-danger" onclick="return confirm('Delete this order?');">Delete Order</button>
+                </form>
+                {% endif %}
+            </div>
+        </div>
+        
+        <div class="row">
+            <div class="col-lg-8 mb-4">
+                <!-- Order Items -->
+                <div class="card border-0 shadow-sm mb-4">
+                    <div class="card-body p-4">
+                        <h5 class="fw-bold mb-4">Order Items</h5>
+                        <div class="table-responsive">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>Product</th>
+                                        <th class="text-center">Price</th>
+                                        <th class="text-center">Quantity</th>
+                                        <th class="text-center">Total</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for item in order.items.all %}
+                                    <tr>
+                                        <td>
+                                            <div class="d-flex align-items-center">
+                                                {% if item.book.image %}
+                                                <img src="{{ item.book.image.url }}" alt="{{ item.book.title }}" class="rounded" style="width: 60px; height: 80px; object-fit: cover;">
+                                                {% endif %}
+                                                <div class="ms-3">
+                                                    <h6 class="mb-0">{{ item.book.title }}</h6>
+                                                    <small class="text-muted">{{ item.book.author.name }}</small>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td class="text-center align-middle">₹{{ item.price }}</td>
+                                        <td class="text-center align-middle">{{ item.quantity }}</td>
+                                        <td class="text-center align-middle fw-bold">₹{{ item.total_price }}</td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Shipping Address -->
+                <div class="card border-0 shadow-sm">
+                    <div class="card-body p-4">
+                        <h5 class="fw-bold mb-4">Shipping Address</h5>
+                        <p class="mb-1"><strong>{{ order.first_name }} {{ order.last_name }}</strong></p>
+                        <p class="mb-1">{{ order.address }}</p>
+                        <p class="mb-1">{{ order.city }}, {{ order.postal_code }}</p>
+                        <p class="mb-1">{{ order.country }}</p>
+                        <p class="mb-1">Phone: {{ order.phone }}</p>
+                        <p class="mb-0">Email: {{ order.email }}</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-4">
+                <!-- Order Summary -->
+                <div class="card border-0 shadow-sm">
+                    <div class="card-body p-4">
+                        <h5 class="fw-bold mb-4">Order Summary</h5>
+                        <div class="d-flex justify-content-between mb-2">
+                            <span>Order Date</span>
+                            <span>{{ order.created_at|date:"M d, Y" }}</span>
+                        </div>
+                        <div class="d-flex justify-content-between mb-2">
+                            <span>Order Status</span>
+                            <span class="badge bg-{% if order.status == 'delivered' %}success{% elif order.status == 'cancelled' %}danger{% else %}primary{% endif %}">{{ order.get_status_display }}</span>
+                        </div>
+                        <div class="d-flex justify-content-between mb-2">
+                            <span>Payment Method</span>
+                            <span>{{ order.get_payment_method_display }}</span>
+                        </div>
+                        <div class="d-flex justify-content-between mb-2">
+                            <span>Payment Status</span>
+                            <span class="badge bg-{% if order.payment_status == 'completed' %}success{% else %}warning{% endif %}">{{ order.get_payment_status_display }}</span>
+                        </div>
+                        <hr>
+                        <div class="d-flex justify-content-between mb-2">
+                            <span>Subtotal</span>
+                            <span>${{ order.total_amount }}</span>
+                        </div>
+                        <div class="d-flex justify-content-between mb-2">
+                            <span>Shipping</span>
+                            <span>${{ order.shipping_cost }}</span>
+                        </div>
+                        <hr>
+                        <div class="d-flex justify-content-between">
+                            <span class="fw-bold">Total</span>
+                            <span class="fw-bold text-primary fs-4">${{ order.grand_total }}</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

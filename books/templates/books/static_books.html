@@ -1,0 +1,142 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Shop - Bookly{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+  <h1 class="fw-bold mb-5 text-center">Featured Books (10 Demo)</h1>
+  <div class="row g-4">
+    <div class="col-lg-4 col-md-6">
+      <div class="card h-100 shadow">
+        <img src="{% static 'images/51izKuK3reL.jpg' %}" class="card-img-top" alt="Book 1" style="height: 300px; object-fit: cover;">
+        <div class="card-body">
+          <h5 class="card-title">The Magic Tree</h5>
+          <p class="card-text">Magical adventure in enchanted forest.</p>
+          <div class="d-flex justify-content-between align-items-center">
+            <span class="h6 fw-bold text-primary">₹15.99</span>
+            <a href="#" class="btn btn-primary btn-sm">Add to Cart</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-4 col-md-6">
+      <div class="card h-100 shadow">
+        <img src="{% static 'images/61a6IIs8jeL.jpg' %}" class="card-img-top" alt="Book 2" style="height: 300px; object-fit: cover;">
+        <div class="card-body">
+          <h5 class="card-title">Ocean Secrets</h5>
+          <p class="card-text">Deep sea mysteries and adventures.</p>
+          <div class="d-flex justify-content-between align-items-center">
+            <span class="h6 fw-bold text-primary">₹22.50</span>
+            <a href="#" class="btn btn-primary btn-sm">Add to Cart</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-4 col-md-6">
+      <div class="card h-100 shadow">
+        <img src="{% static 'images/61gF9vKAnWL._SY385_.jpg' %}" class="card-img-top" alt="Book 3" style="height: 300px; object-fit: cover;">
+        <div class="card-body">
+          <h5 class="card-title">Space Explorer</h5>
+          <p class="card-text">Journey through the stars and galaxies.</p>
+          <div class="d-flex justify-content-between align-items-center">
+            <span class="h6 fw-bold text-primary">₹18.75</span>
+            <a href="#" class="btn btn-primary btn-sm">Add to Cart</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-4 col-md-6">
+      <div class="card h-100 shadow">
+        <img src="{% static 'images/61M2ERCprqL._SY385_.jpg' %}" class="card-img-top" alt="Book 4" style="height: 300px; object-fit: cover;">
+        <div class="card-body">
+          <h5 class="card-title">Jungle Mystery</h5>
+          <p class="card-text">Lost treasures in the rainforest.</p>
+          <div class="d-flex justify-content-between align-items-center">
+            <span class="h6 fw-bold text-primary">₹19.99</span>
+            <a href="#" class="btn btn-primary btn-sm">Add to Cart</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-4 col-md-6">
+      <div class="card h-100 shadow">
+        <img src="{% static 'images/615uc93W6pL.jpg' %}" class="card-img-top" alt="Book 5" style="height: 300px; object-fit: cover;">
+        <div class="card-body">
+          <h5 class="card-title">Time Traveler</h5>
+          <p class="card-text">Travel through history and time.</p>
+          <div class="d-flex justify-content-between align-items-center">
+            <span class="h6 fw-bold text-primary">₹25.00</span>
+            <a href="#" class="btn btn-primary btn-sm">Add to Cart</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-4 col-md-6">
+      <div class="card h-100 shadow">
+        <img src="{% static 'images/710OisSdWML._SY466_.jpg' %}" class="card-img-top" alt="Book 6" style="height: 300px; object-fit: cover;">
+        <div class="card-body">
+          <h5 class="card-title">Fairy Tales</h5>
+          <p class="card-text">Classic stories with magic.</p>
+          <div class="d-flex justify-content-between align-items-center">
+            <span class="h6 fw-bold text-primary">₹12.99</span>
+            <a href="#" class="btn btn-primary btn-sm">Add to Cart</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-4 col-md-6">
+      <div class="card h-100 shadow">
+        <img src="{% static 'images/710VYoysWBL._SY425_.jpg' %}" class="card-img-top" alt="Book 7" style="height: 300px; object-fit: cover;">
+        <div class="card-body">
+          <h5 class="card-title">Robot Friends</h5>
+          <p class="card-text">Future with friendly robots.</p>
+          <div class="d-flex justify-content-between align-items-center">
+            <span class="h6 fw-bold text-primary">₹21.50</span>
+            <a href="#" class="btn btn-primary btn-sm">Add to Cart</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-4 col-md-6">
+      <div class="card h-100 shadow">
+        <img src="{% static 'images/6400b9347cafa1e5e2dc9122835421fc.jpg' %}" class="card-img-top" alt="Book 8" style="height: 300px; object-fit: cover;">
+        <div class="card-body">
+          <h5 class="card-title">Dinosaur World</h5>
+          <p class="card-text">Dinosaurs come to life.</p>
+          <div class="d-flex justify-content-between align-items-center">
+            <span class="h6 fw-bold text-primary">₹17.25</span>
+            <a href="#" class="btn btn-primary btn-sm">Add to Cart</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-4 col-md-6">
+      <div class="card h-100 shadow">
+        <img src="{% static 'images/70829e5df14b3dbcc6a276ab7d68b237.jpg' %}" class="card-img-top" alt="Book 9" style="height: 300px; object-fit: cover;">
+        <div class="card-body">
+          <h5 class="card-title">Princess Adventure</h5>
+          <p class="card-text">Royal quest for treasure.</p>
+          <div class="d-flex justify-content-between align-items-center">
+            <span class="h6 fw-bold text-primary">₹14.99</span>
+            <a href="#" class="btn btn-primary btn-sm">Add to Cart</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-4 col-md-6">
+      <div class="card h-100 shadow">
+        <img src="{% static 'images/91XdVRpQbAL._SY522_.jpg' %}" class="card-img-top" alt="Book 10" style="height: 300px; object-fit: cover;">
+        <div class="card-body">
+          <h5 class="card-title">Super Heroes</h5>
+          <p class="card-text">Heroes save the world.</p>
+          <div class="d-flex justify-content-between align-items-center">
+            <span class="h6 fw-bold text-primary">₹20.00</span>
+            <a href="#" class="btn btn-primary btn-sm">Add to Cart</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

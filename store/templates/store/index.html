@@ -1,0 +1,287 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Bookly - Your Favorite Online Bookstore{% endblock %}
+
+{% block content %}
+
+<!-- ================= HERO SECTION ================= -->
+
+<section class="hero py-5 bg-light">
+
+  <div class="container">
+
+    <div class="row align-items-center">
+
+      <div class="col-lg-6">
+
+        <h1 class="display-5 fw-bold">
+          Discover Your Next Favorite Book
+        </h1>
+
+        <p class="mt-3">
+          Explore thousands of books from different categories.
+          Best sellers, trending books and classics available here.
+        </p>
+
+        <a href="{% url 'books:shop' %}" class="btn btn-dark mt-3">
+          Shop Now
+        </a>
+
+      </div>
+
+      <div class="col-lg-6 text-center">
+
+        <img
+          src="https://images.unsplash.com/photo-1512820790803-83ca734da794"
+          class="img-fluid rounded"
+        >
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- ================= POPULAR AUTHORS ================= -->
+
+<section class="py-5 bg-light">
+
+  <div class="container">
+
+    <h2 class="text-center mb-5">
+      Popular Authors
+    </h2>
+
+    <div class="row g-4">
+      {% for author in popular_authors %}
+      <div class="col-md-4">
+        <a href="{% url 'books:author_detail' author.slug %}" class="text-decoration-none">
+          <div class="card h-100 border-0 shadow-sm text-center author-card">
+            <div class="card-body p-4">
+              {% if author.image %}
+              <img src="{{ author.image.url }}" alt="{{ author.name }}" class="rounded-circle mb-3" style="width: 80px; height: 80px; object-fit: cover;">
+              {% else %}
+              <div class="bg-primary bg-opacity-10 rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 80px; height: 80px;">
+                <i class="bi bi-person text-primary fs-1"></i>
+              </div>
+              {% endif %}
+              <h5 class="fw-bold text-dark">{{ author.name }}</h5>
+              <p class="text-muted mb-0">{{ author.book_count }} Books</p>
+            </div>
+          </div>
+        </a>
+      </div>
+      {% endfor %}
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- ================= LATEST BOOKS ================= -->
+
+<section class="py-5">
+
+  <div class="container">
+
+    <h2 class="text-center mb-5">
+      Latest Books
+    </h2>
+
+    <div class="row g-4">
+      {% for book in latest_books %}
+      <div class="col-md-3">
+        <div class="card">
+          {% if book.image %}
+          <img src="{{ book.image.url }}" class="card-img-top" style="height: 250px; object-fit: cover;">
+          {% else %}
+          <img src="https://picsum.photos/200/300" class="card-img-top">
+          {% endif %}
+          <div class="card-body text-center">
+            <h6>{{ book.title }}</h6>
+            <p>₹{{ book.get_price }}</p>
+            <a href="{% url 'books:book_detail' book.slug %}" class="btn btn-dark btn-sm">View Details</a>
+          </div>
+        </div>
+      </div>
+      {% empty %}
+      <div class="col-12 text-center">
+        <p>No latest books available</p>
+      </div>
+      {% endfor %}
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- ================= BESTSELLERS ================= -->
+
+<section class="py-5 bg-light">
+
+  <div class="container">
+
+    <h2 class="text-center mb-5">
+      Bestsellers
+    </h2>
+
+    <div class="row g-4">
+      {% for book in bestsellers %}
+      <div class="col-md-3">
+        <div class="card">
+          {% if book.image %}
+          <img src="{{ book.image.url }}" class="card-img-top" style="height: 250px; object-fit: cover;">
+          {% else %}
+          <img src="https://picsum.photos/200/300" class="card-img-top">
+          {% endif %}
+          <div class="card-body text-center">
+            <h6>{{ book.title }}</h6>
+            <p>₹{{ book.get_price }}</p>
+            <a href="{% url 'books:book_detail' book.slug %}" class="btn btn-dark btn-sm">View Details</a>
+          </div>
+        </div>
+      </div>
+      {% empty %}
+      <div class="col-12 text-center">
+        <p>No bestsellers available</p>
+      </div>
+      {% endfor %}
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- ================= FEATURED BOOKS ================= -->
+
+<section class="py-5">
+
+  <div class="container">
+
+    <h2 class="text-center mb-5">
+      Featured Books
+    </h2>
+
+    <div class="row g-4">
+      {% for book in featured_books %}
+      <div class="col-md-3">
+        <div class="card">
+          {% if book.image %}
+          <img src="{{ book.image.url }}" class="card-img-top" style="height: 250px; object-fit: cover;">
+          {% else %}
+          <img src="https://picsum.photos/200/300" class="card-img-top">
+          {% endif %}
+          <div class="card-body text-center">
+            <h6>{{ book.title }}</h6>
+            <p>₹{{ book.get_price }}</p>
+            <a href="{% url 'books:book_detail' book.slug %}" class="btn btn-dark btn-sm">View Details</a>
+          </div>
+        </div>
+      </div>
+      {% empty %}
+      <div class="col-12 text-center">
+        <p>No featured books available</p>
+      </div>
+      {% endfor %}
+    </div>
+
+  </div>
+
+</section>
+
+<!-- ================= POPULAR CATEGORIES ================= -->
+
+<section class="py-5">
+
+  <div class="container">
+
+    <h2 class="text-center mb-5">
+      Popular Categories
+    </h2>
+
+    <div class="row g-4">
+      {% for category in categories %}
+      <div class="col-md-3">
+        <a href="{% url 'books:category_detail' category.slug %}" class="text-decoration-none">
+          <div class="card h-100 border-0 shadow-sm text-center category-card">
+            <div class="card-body p-4">
+              {% if category.image %}
+              <img src="{{ category.image.url }}" alt="{{ category.name }}" class="rounded-circle mb-3" style="width: 80px; height: 80px; object-fit: cover;">
+              {% elif category.name == "Classic Literature" %}
+              <img src="https://images.unsplash.com/photo-1481627834876-b7833e8f5570" alt="{{ category.name }}" class="rounded-circle mb-3" style="width: 80px; height: 80px; object-fit: cover;">
+              {% elif category.name == "History" %}
+              <img src="https://images.unsplash.com/photo-1589994965851-a8f479c573a9" alt="{{ category.name }}" class="rounded-circle mb-3" style="width: 80px; height: 80px; object-fit: cover;">
+              {% elif category.name == "Recipe" or category.name == "Cooking" or category.name == "Cookbook" %}
+              <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136" alt="{{ category.name }}" class="rounded-circle mb-3" style="width: 80px; height: 80px; object-fit: cover;">
+              {% elif category.name == "Quick & Easy" or category.name == "Quick and Easy" %}
+              <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136" alt="{{ category.name }}" class="rounded-circle mb-3" style="width: 80px; height: 80px; object-fit: cover;">
+              {% elif category.name == "Food" %}
+              <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136" alt="{{ category.name }}" class="rounded-circle mb-3" style="width: 80px; height: 80px; object-fit: cover;">
+              {% else %}
+              <div class="bg-primary bg-opacity-10 rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 80px; height: 80px;">
+                <i class="bi bi-book text-primary fs-2"></i>
+              </div>
+              {% endif %}
+              <h5 class="fw-bold text-dark">{{ category.name }}</h5>
+              <p class="text-muted mb-0">{{ category.book_count }} Books</p>
+            </div>
+          </div>
+        </a>
+      </div>
+      {% endfor %}
+    </div>
+
+  </div>
+
+</section>
+
+<!-- ================= ON SALE BOOKS ================= -->
+
+<section class="py-5 bg-light">
+
+  <div class="container">
+
+    <h2 class="text-center mb-5">
+      On Sale Books
+    </h2>
+
+    <div class="row g-4">
+      {% for book in on_sale_books %}
+      <div class="col-md-4">
+        <div class="card">
+          {% if book.image %}
+          <img src="{{ book.image.url }}" class="card-img-top" style="height: 250px; object-fit: cover;">
+          {% else %}
+          <img src="https://picsum.photos/200/300" class="card-img-top">
+          {% endif %}
+          <div class="card-body text-center">
+            <h6>{{ book.title }}</h6>
+            {% if book.discount_price %}
+            <p class="text-decoration-line-through text-muted">₹{{ book.price }}</p>
+            <p class="text-primary fw-bold">₹{{ book.discount_price }}</p>
+            {% else %}
+            <p>₹{{ book.price }}</p>
+            {% endif %}
+            <a href="{% url 'books:book_detail' book.slug %}" class="btn btn-dark btn-sm">View Details</a>
+          </div>
+        </div>
+      </div>
+      {% empty %}
+      <div class="col-12 text-center">
+        <p>No books on sale</p>
+      </div>
+      {% endfor %}
+    </div>
+
+  </div>
+
+</section>
+
+{% endblock %}

@@ -1,0 +1,26 @@
+<!-- store/templates/includes/footer.html -->
+<footer class="bg-light py-4">
+  <div class="container">
+    <div class="row">
+      <div class="col-md-4">
+        <h5>Bookly</h5>
+        <p>Your favorite online bookstore with thousands of books.</p>
+      </div>
+      <div class="col-md-4">
+        <h6>Quick Links</h6>
+        <ul class="list-unstyled">
+          <li><a href="{% url 'books:home' %}">Home</a></li>
+          <li><a href="{% url 'books:shop' %}">Shop</a></li>
+          <li><a href="{% url 'books:categories_list' %}">Categories</a></li>
+          <li><a href="{% url 'books:contact' %}">Contact</a></li>
+          <li><a href="{% url 'books:faq' %}">FAQ</a></li>
+        </ul>
+      </div>
+      <div class="col-md-4">
+        <h6>Contact</h6>
+        <p>Email: support@bookly.com</p>
+        <p>Phone: +123456789</p>
+      </div>
+    </div>
+  </div>
+</footer>

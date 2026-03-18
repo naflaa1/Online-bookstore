@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Categories - Bookly{% endblock %}
+
+{% block content %}
+<!-- Breadcrumb -->
+<nav class="bg-light py-3">
+    <div class="container">
+        <ol class="breadcrumb mb-0">
+            <li class="breadcrumb-item"><a href="{% url 'books:home' %}">Home</a></li>
+            <li class="breadcrumb-item active">Categories</li>
+        </ol>
+    </div>
+</nav>
+
+<section class="categories-section py-5">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h1 class="fw-bold">Browse Categories</h1>
+            <p class="text-muted">Explore our collection by genre</p>
+        </div>
+        
+        <div class="row g-4">
+            {% for category in categories %}
+            <div class="col-lg-3 col-md-4 col-6">
+                <a href="{% url 'books:category_detail' category.slug %}" class="text-decoration-none">
+                    <div class="card h-100 border-0 shadow-sm text-center category-card">
+                        <div class="card-body p-4">
+                            {% if category.image %}
+                            <img src="{{ category.image.url }}" alt="{{ category.name }}" class="mb-3 rounded" style="width: 80px; height: 80px; object-fit: cover;">
+                            {% else %}
+                            <div class="bg-primary bg-opacity-10 rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 80px; height: 80px;">
+                                <i class="bi bi-book text-primary fs-2"></i>
+                            </div>
+                            {% endif %}
+                            <h5 class="fw-bold text-dark">{{ category.name }}</h5>
+                            <p class="text-muted mb-0">{{ category.book_count }} Books</p>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            {% empty %}
+            <div class="col-12 text-center py-5">
+                <p class="text-muted">No categories found</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

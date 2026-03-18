@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Authors - Bookly{% endblock %}
+
+{% block content %}
+<!-- Breadcrumb -->
+<nav class="bg-light py-3">
+    <div class="container">
+        <ol class="breadcrumb mb-0">
+            <li class="breadcrumb-item"><a href="{% url 'books:home' %}">Home</a></li>
+            <li class="breadcrumb-item active">Authors</li>
+        </ol>
+    </div>
+</nav>
+
+<section class="authors-section py-5">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h1 class="fw-bold">Our Authors</h1>
+            <p class="text-muted">Discover talented writers from around the world</p>
+        </div>
+        
+        <div class="row g-4">
+            {% for author in authors %}
+            <div class="col-lg-3 col-md-4 col-6">
+                <a href="{% url 'books:author_detail' author.slug %}" class="text-decoration-none">
+                    <div class="card h-100 border-0 shadow-sm text-center author-card">
+                        <div class="card-body p-4">
+                            {% if author.image %}
+                            <img src="{{ author.image.url }}" alt="{{ author.name }}" class="rounded-circle mb-3" style="width: 100px; height: 100px; object-fit: cover;">
+                            {% else %}
+                            <div class="bg-primary bg-opacity-10 rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 100px; height: 100px;">
+                                <i class="bi bi-person text-primary fs-1"></i>
+                            </div>
+                            {% endif %}
+                            <h5 class="fw-bold text-dark">{{ author.name }}</h5>
+                            <p class="text-muted mb-0">{{ author.book_count }} Books</p>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            {% empty %}
+            <div class="col-12 text-center py-5">
+                <p class="text-muted">No authors found</p>
+            </div>
+            {% endfor %}
+        </div>
+        
+        <!-- Pagination -->
+        {% if authors.has_other_pages %}
+        {% include 'includes/pagination.html' with page_obj=authors %}
+        {% endif %}
+    </div>
+</section>
+{% endblock %}
