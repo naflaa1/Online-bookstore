@@ -197,3 +197,13 @@ WARNING 2026-03-18 16:13:14,185 basehttp 19836 20812 "GET /static/admin/img/icon
 WARNING 2026-03-18 16:13:18,566 basehttp 19836 20824 "GET /static/admin/img/icon-yes-dark.svg HTTP/1.1" 404 2008
 WARNING 2026-03-18 16:13:22,557 basehttp 19836 20844 "GET /static/admin/img/icon-yes-dark.svg HTTP/1.1" 404 2008
 WARNING 2026-03-18 16:13:26,401 basehttp 19836 20868 "GET /static/admin/img/icon-yes-dark.svg HTTP/1.1" 404 2008
+WARNING 2026-03-18 21:54:41,118 log 10036 8324 Not Found: /favicon.ico
+WARNING 2026-03-18 21:54:41,119 log 10036 8324 "GET /favicon.ico HTTP/1.1" 404 4171
+WARNING 2026-03-18 22:09:15,967 log 16004 15752 Not Found: /favicon.ico
+WARNING 2026-03-18 22:09:15,967 log 16004 15752 "GET /favicon.ico HTTP/1.1" 404 4171
+WARNING 2026-03-18 22:12:39,476 log 9064 9348 Not Found: /favicon.ico
+WARNING 2026-03-18 22:12:39,476 log 9064 9348 "GET /favicon.ico HTTP/1.1" 404 4171
+WARNING 2026-03-19 09:10:21,207 log 12136 7056 Not Found: /favicon.ico
+WARNING 2026-03-19 09:10:21,208 log 12136 7056 "GET /favicon.ico HTTP/1.1" 404 4171
+WARNING 2026-03-19 09:27:10,536 log 12136 13224 Not Found: /media/categories/classic_lit.jfif
+WARNING 2026-03-19 09:27:10,537 log 12136 13224 "GET /media/categories/classic_lit.jfif HTTP/1.1" 404 4307
